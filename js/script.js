@@ -1,6 +1,7 @@
 // const { createElement } = require("react");
 
 const modal = document.querySelector('.modal');
+const modalBox = document.querySelector(".modal__box");
 const modalCloseBtn = document.querySelector('.modal__box-close');
 const modalOpenBtn = document.querySelector('.modal__open-btn')
 const modalCancelBtn = document.querySelector('.modal__cance-btn');
@@ -37,4 +38,21 @@ modalConfirmBtn.addEventListener("click", () => {
     setTimeout(() => {
         confirmBox.innerText = '';
     }, 4000);
+});
+
+
+document.addEventListener('keydown', (e) =>{
+    if(e.key === 'esc' || e.key === 'Escape'){
+        modal.classList.remove('open');
+    }
+});
+
+document.addEventListener('click', function (e) {
+    if (
+        modal.classList.contains('open') && // модалка открыта
+        modal.contains(e.target) &&         // клик внутри модалки
+        !modalBox.contains(e.target)        // но не в теле окна
+    ) {
+        modal.classList.remove('open'); // закрываем
+    }
 });
